@@ -1,0 +1,8 @@
+node_modules/
+.serverless/
+.env
+__pycache__/
+
+resenje/
+VODIC.md
+PROJEKAT2026.md
