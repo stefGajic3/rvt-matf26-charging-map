@@ -1,3 +1,4 @@
+import re
 import unicodedata
 
 CYRILLIC_TO_LATIN = {
@@ -24,11 +25,24 @@ def normalize_town(text):
     #   3. no diacritics: unicodedata.normalize("NFKD", text) splits "č" into "c" + a mark you can drop
     #   4. without NOISE_WORDS, single spaces
     #   5. TOWN_ALIASES
-    return (text or "").strip().lower()
+    
+    text = (text or "").strip().lower()
+    text = "".join(CYRILLIC_TO_LATIN.get(char, char) for char in text)
+    text = "".join(char for char in unicodedata.normalize("NFKD", text) if not unicodedata.combining(char))
+    for word in NOISE_WORDS:
+        # Whole words only, so a town that merely contains the text stays intact.
+        text = re.sub(rf"\b{re.escape(word)}\b", " ", text)
+    text = " ".join(text.split())
+    return TOWN_ALIASES.get(text, text)
+    
+    
 
 
 def town_from_address(address):
     """The town we store for a charger: OCM's town text, normalized."""
     # TODO: many chargers have no town at all. When the text is missing, a postal code
     #       that starts with BELGRADE_POSTCODE_PREFIX still tells us it is Belgrade.
-    return normalize_town(address.get("Town"))
+    town = normalize_town(address.get("Town"))
+    if not town and str(address.get("Postcode") or "").startswith(BELGRADE_POSTCODE_PREFIX):
+        return "beograd"
+    return town
