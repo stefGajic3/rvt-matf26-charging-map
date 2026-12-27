@@ -14,12 +14,34 @@
       <h1>EV punjači u Srbiji</h1>
       <form id="search">
         <input id="town" type="text" placeholder="Grad, npr. Beograd" value="Beograd" />
-        <button>Pretraži</button>
+        <button type="submit">Pretraži</button>
       </form>
       <p id="status"></p>
     </header>
 
-    <main id="map"></main>
+    <div class="workspace">
+      <main id="map"></main>
+
+      <aside id="nearby-panel" aria-label="Punjači u blizini">
+        <div class="nearby-header">
+          <h2>Punjači u blizini</h2>
+          <div class="nearby-controls">
+            <label for="radius">Poluprečnik</label>
+            <select id="radius">
+              <option value="10">10 km</option>
+              <option value="20" selected>20 km</option>
+              <option value="30">30 km</option>
+              <option value="50">50 km</option>
+            </select>
+            <button type="button" id="my-location">Moja lokacija</button>
+          </div>
+          <p id="nearby-hint" class="nearby-hint">
+            Klikni na mapu ili izaberi svoju lokaciju za pretragu u krugu.
+          </p>
+        </div>
+        <ul id="nearby-list"></ul>
+      </aside>
+    </div>
 
     <footer>
       Podaci: <a href="https://openchargemap.org" target="_blank" rel="noopener">Open Charge Map</a>
