@@ -4,12 +4,12 @@ const SERBIA_CENTER = [44.0165, 21.0059];
 
 const status = document.querySelector("#status");
 
-// The map of Serbia, with OpenStreetMap tiles. The markers go into one group, so they are easy to clear.
+// The map of Serbia, with OpenStreetMap tiles. Markers are grouped into clusters when close together.
 const map = L.map("map").setView(SERBIA_CENTER, 7);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors",
 }).addTo(map);
-const markers = L.layerGroup().addTo(map);
+const markers = L.markerClusterGroup().addTo(map);
 
 // TODO: the popup for one charger: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID.
 //       Write "N/A" when a value is missing. Use textContent, not innerHTML: the text comes from OCM.
