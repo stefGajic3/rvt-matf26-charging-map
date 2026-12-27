@@ -27,6 +27,7 @@ form {
 }
 
 input,
+select,
 button {
   font: inherit;
   padding: 0.4rem 0.75rem;
@@ -42,12 +43,147 @@ button {
   margin: 0;
 }
 
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
 #map {
   flex: 1;
+  min-width: 0;
+}
+
+#nearby-panel {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  background: #f8faf9;
+  border-left: 1px solid #d7e0dc;
+}
+
+.nearby-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #d7e0dc;
+  background: #ffffff;
+}
+
+.nearby-header h2 {
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+  color: #164f39;
+}
+
+.nearby-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nearby-controls label {
+  font-size: 0.85rem;
+  color: #334;
+}
+
+.nearby-controls select {
+  border: 1px solid #c5d1cc;
+  background: #fff;
+  padding: 0.35rem 0.5rem;
+}
+
+#my-location {
+  background: #1f6f50;
+  color: #fff;
+  padding: 0.4rem 0.7rem;
+  margin-left: auto;
+}
+
+#my-location:hover {
+  background: #18583f;
+}
+
+#my-location:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nearby-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: #4f5d57;
+}
+
+#nearby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.nearby-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e3eae7;
+  border-radius: 0;
+  padding: 0.65rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nearby-item:hover {
+  background: #edf5f1;
+}
+
+.nearby-item.active {
+  background: #dff0e8;
+}
+
+.nearby-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.nearby-item-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #1b2a24;
+}
+
+.nearby-item-distance {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1f6f50;
+  white-space: nowrap;
+}
+
+.nearby-item-address {
+  font-size: 0.82rem;
+  color: #55655e;
 }
 
 footer {
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   text-align: center;
+  border-top: 1px solid #d7e0dc;
+}
+
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+  }
+
+  #nearby-panel {
+    width: auto;
+    height: 40%;
+    border-left: none;
+    border-top: 1px solid #d7e0dc;
+  }
 }

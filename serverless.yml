@@ -10,11 +10,10 @@ provider:
   runtime: python3.11
   region: us-east-1
   stage: local
-  # TODO: environment variables every Lambda gets, for example the table name:
   environment:
     TABLE_NAME: chargers-${sls:stage}
 
-  # TODO: CORS, so the page in the S3 bucket may read the API's answers (see lesson 07):
+  # CORS, so the page in the S3 bucket may read the API's answers.
   httpApi:
     cors:
       allowedOrigins:
@@ -24,8 +23,6 @@ provider:
 
   # What the Lambdas may do with the table (IAM): only the operations the code uses, only on our table.
   # A Query on a GSI needs the index's own ARN too, hence the second Resource.
-  # TODO: uncomment once ChargersTable exists in resources below: until then the deploy fails,
-  #       because !GetAtt points at a resource that isn't there.
   iam:
     role:
       statements:
@@ -54,9 +51,7 @@ custom:
     host: http://ministack
     edgePort: 4566
 
-# TODO: the Lambdas.
-#   - syncChargers: functions/sync_chargers.handler, started by a schedule (and it needs the OCM key)
-#   - getChargers:  functions/get_chargers.handler, started by GET /chargers
+# Lambda functions.
 functions:
   syncChargers:
     handler: functions/sync_chargers.handler
@@ -80,9 +75,7 @@ functions:
           path: /chargers/nearby
           method: get
 
-# TODO: the AWS resources, as CloudFormation.
-#   - the DynamoDB table for the chargers, with a GSI for searching by town
-#   - an S3 bucket set up as a static website, and a bucket policy that lets anyone read its files
+# AWS resources (DynamoDB table with TownIndex GSI and public S3 static website bucket).
 resources:
   Resources:
     ChargersTable:
